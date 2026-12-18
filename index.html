@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shop everyday groceries and provisions from Amazings Grace provision shop.">
+  <title>Amazings Grace provision shop | Everyday groceries</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="products.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">
+    <p>KUMASI DELIVERY <span>•</span> Everyday goods, straight to your door</p>
+    <p>Assignment preview <span>•</span> Sample prices in GH₵</p>
+  </div>
+
+  <header class="header">
+    <div class="header-main">
+      <a class="brand" href="#" aria-label="Amazings Grace provision shop home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span>AMAZINGS GRACE<small>PROVISION SHOP.</small></span>
+      </a>
+
+      <form class="search" id="searchForm" role="search">
+        <label class="sr-only" for="searchInput">Search products</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search products, brands, or aisles">
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="header-actions">
+        <button class="owner-button" id="ownerButton" type="button">Owner info</button>
+        <button class="cart-button" id="cartButton" type="button" aria-label="Open basket">
+          <span aria-hidden="true">▣</span> Basket <b id="cartCount">0</b>
+        </button>
+      </div>
+    </div>
+
+    <nav class="navigation" aria-label="Main navigation">
+      <a href="#shop" class="nav-current">Shop all</a>
+      <a href="#shop" data-nav-category="Pantry">Pantry</a>
+      <a href="#shop" data-nav-category="Cooking">Cooking</a>
+      <a href="#shop" data-nav-category="Breakfast">Breakfast</a>
+      <a href="#shop" data-nav-category="Household">Household</a>
+      <a href="#shop" class="nav-offers">Browse the essentials <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> PROVISIONS, GROCERIES, EVERYDAY ESSENTIALS</p>
+        <h1>THE GOOD STUFF.<br><em>AT YOUR DOOR.</em></h1>
+        <p class="hero-description">Your weekly shop, minus the extra trip. Find familiar household favourites and everyday provisions in one place.</p>
+        <a class="primary-button" href="#shop">Shop the aisles <span>→</span></a>
+        <p class="hero-footnote">A class project storefront. No real orders or payments.</p>
+      </div>
+      <div class="hero-photo">
+        <img src="images/amazing-grace-basket.png" alt="Amazing Grace supermarket basket filled with groceries">
+        <span class="photo-caption">EVERYDAY GOODS / KUMASI</span>
+      </div>
+      <div class="hero-streak" aria-hidden="true"></div>
+    </section>
+
+    <section class="service-strip" aria-label="Store details">
+      <div><span class="service-icon">↗</span><span><b>Delivery in Kumasi</b><small>Example service area</small></span></div>
+      <div><span class="service-icon">▤</span><span><b>Easy to browse</b><small>Search or shop by aisle</small></span></div>
+      <div><span class="service-icon">₵</span><span><b>Clear prices</b><small>See your basket total</small></span></div>
+      <div class="strip-message">FAMILIAR BRANDS. FAIR PRICES. <span>→</span></div>
+    </section>
+
+    <section class="catalogue" id="shop">
+      <div class="catalogue-heading">
+        <div>
+          <p class="eyebrow dark-eyebrow">YOUR EVERYDAY LINE-UP</p>
+          <h2>Popular essentials</h2>
+          <p class="section-copy" id="resultsText">A few familiar picks to get you started.</p>
+        </div>
+        <p class="price-disclaimer">Sample prices. Confirm with the shop before ordering.</p>
+      </div>
+
+      <div class="catalogue-tools">
+        <div class="filters" aria-label="Filter products">
+          <button class="filter-button active" type="button" data-category="All">All items</button>
+          <button class="filter-button" type="button" data-category="Pantry">Pantry</button>
+          <button class="filter-button" type="button" data-category="Cooking">Cooking</button>
+          <button class="filter-button" type="button" data-category="Breakfast">Breakfast</button>
+          <button class="filter-button" type="button" data-category="Household">Household</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <h3>No products found</h3>
+        <p>Try another search or choose a different aisle.</p>
+        <button class="text-button" id="clearFilters" type="button">Show all products</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand footer-brand" href="#">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span>AMAZINGS GRACE<small>PROVISION SHOP.</small></span>
+      </a>
+      <p>Good everyday shopping should feel simple.</p>
+      <a href="#shop">Back to the aisles ↑</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Amazings Grace provision shop</span>
+      <span>Student project preview. Payments and delivery are not connected.</span>
+    </div>
+  </footer>
+
+  <div class="scrim" id="cartScrim" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-modal="true" role="dialog" hidden>
+    <div class="drawer-heading">
+      <div><p class="eyebrow dark-eyebrow">YOUR ORDER</p><h2 id="cartTitle">Shopping basket</h2></div>
+      <button class="close-button" type="button" data-close-cart aria-label="Close basket">x</button>
+    </div>
+    <div class="cart-lines" id="cartLines"></div>
+    <div class="cart-empty" id="cartEmpty">
+      <span>▣</span><h3>Your basket is empty</h3>
+      <p>Add a few items and they'll show up here.</p>
+      <button class="primary-button" type="button" data-close-cart>Keep shopping</button>
+    </div>
+    <div class="cart-summary" id="cartSummary" hidden>
+      <div class="total-row"><span>Estimated total</span><strong id="cartTotal">GH₵ 0.00</strong></div>
+      <p>This preview does not place an order or collect payment.</p>
+      <button class="checkout-button" id="checkoutButton" type="button">Continue to details</button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="ownerModal" hidden>
+    <section class="owner-modal" role="dialog" aria-modal="true" aria-labelledby="ownerTitle">
+      <button class="close-button modal-close" type="button" data-close-owner aria-label="Close">x</button>
+      <p class="eyebrow dark-eyebrow">OWNER INFORMATION</p>
+      <h2 id="ownerTitle">Changing product prices</h2>
+      <p>For this learning version, edit a product's <code>price</code> in <code>products.js</code>, then refresh the page.</p>
+      <div class="security-callout"><b>About passkeys and fingerprints</b><br>A real shop must verify an owner passkey on a secure server. A password stored in this page’s JavaScript would be visible to visitors.</div>
+      <button class="checkout-button" type="button" data-close-owner>Got it</button>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="checkoutModal" hidden>
+    <section class="owner-modal checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="close-button modal-close" type="button" data-close-checkout aria-label="Close">x</button>
+      <p class="eyebrow dark-eyebrow">DEMO CHECKOUT</p>
+      <h2 id="checkoutTitle">Delivery details</h2>
+      <p>Try the form to see the next step. It will not send or save your details.</p>
+      <form id="checkoutForm">
+        <label for="fulfilmentMethod">Fulfilment method</label>
+        <select id="fulfilmentMethod" name="fulfilment">
+          <option value="Delivery">Delivery</option>
+          <option value="Pickup">In-store pickup</option>
+        </select>
+        <label for="customerName">Name</label>
+        <input id="customerName" name="name" autocomplete="name" required>
+        <label for="customerPhone">Phone number</label>
+        <input id="customerPhone" name="phone" type="tel" autocomplete="tel" required>
+        <label for="customerAddress" id="addressLabel">Delivery area or address</label>
+        <input id="customerAddress" name="address" placeholder="For example, Adum" required>
+        <button class="checkout-button" type="submit">Preview my order</button>
+      </form>
+      <p class="form-message" id="formMessage" hidden></p>
+      <a class="checkout-button arrival-message" id="arrivalMessageLink" href="#" target="_blank" rel="noopener" hidden>Send arrival message on WhatsApp</a>
+    </section>
+  </div>
+</body>
+</html>
